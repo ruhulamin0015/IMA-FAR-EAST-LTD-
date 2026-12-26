@@ -65,7 +65,7 @@
   --ink-foreground: oklch(98% 0 0);
   --ink-muted: oklch(70% 0.006 270);
   --ink-border: oklch(100% 0 0 / 0.12);
-  --signal: oklch(53% 0.205 24);
+  --signal: oklch(50.5% 0.215 24);
   --signal-foreground: oklch(99% 0 0);
   --glass: oklch(100% 0 0 / 0.14);
   --glass-strong: oklch(100% 0 0 / 0.24);
@@ -116,12 +116,12 @@
   width: 100%;
   max-width: 1760px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 6rem);
+  padding-inline: clamp(1rem, 4vw, 5.5rem);
 }
 
 .wordmark {
   font-family: var(--font-wordmark);
-  letter-spacing: 0.32em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
@@ -132,32 +132,36 @@
 .display-hero {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
-  font-size: clamp(3.25rem, 8.5vw, 8.5rem);
+  font-size: clamp(2rem, 5.5vw, 5.75rem);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 .display-xl {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
-  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-size: clamp(1.85rem, 5vw, 5rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 .display-lg {
   font-family: var(--font-display);
   letter-spacing: -0.01em;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.65rem, 3.6vw, 3.25rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .display-md {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-size: clamp(1.35rem, 2.4vw, 2.25rem);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 .eyebrow {
@@ -403,10 +407,9 @@
 
 .studio-luxury {
   background:
-    radial-gradient(ellipse 65% 50% at 50% 42%, oklch(55% 0.14 25 / 0.18) 0%, transparent 68%),
-    radial-gradient(ellipse 50% 40% at 22% 28%, oklch(58% 0.15 152 / 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 48% at 50% 38%, var(--studio-light) 0%, transparent 72%),
-    linear-gradient(180deg, oklch(24% 0.01 270) 0%, oklch(15% 0.008 270) 58%, oklch(10% 0.006 270) 100%);
+    radial-gradient(ellipse 58% 44% at 62% 40%, oklch(34% 0.006 270 / 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 36% at 24% 25%, oklch(26% 0.005 270 / 0.3) 0%, transparent 65%),
+    linear-gradient(180deg, oklch(18% 0.006 270) 0%, oklch(12% 0.006 270) 60%, oklch(9% 0.006 270) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

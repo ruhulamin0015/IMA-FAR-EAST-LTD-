@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, FileText, LayoutGrid, Search, Table2 } from 'lucide-react';
-import { MACHINES, MACHINE_CATEGORIES, MachineCategory, SITE_INFO } from '../data/machines';
+import { IMAGES, MACHINES, MACHINE_CATEGORIES, MachineCategory, SITE_INFO } from '../data/machines';
 import { Link } from '../router';
 import { PageHero } from '../components/site/PageHero';
 import { MachineCatalogCard } from '../components/site/MachineCards';
@@ -38,6 +38,8 @@ export function MachinesIndexPage() {
         intro={`Explore all ${MACHINES.length} industrial machine lines across IMA SpA Cutters, Spreaders & Syncro Tables, ROTONDI Fusing & Shirt Pressing, FRAMIS ITALIA NoSo® Bonding & Heat Presses, New-tecH Jacket, Jeans & Knitwear Automation, and NEXIA Smart Laundry, Ozone, Laser & Nitrogen Dyeing.`}
         machine={MACHINES[0].image}
         machineAlt={MACHINES[0].name}
+        backdrop={IMAGES.officialLabellerDark}
+        backdropAlt="IMA SpA CNC cutting gantry architecture"
         watermark="FLEET"
       />
 

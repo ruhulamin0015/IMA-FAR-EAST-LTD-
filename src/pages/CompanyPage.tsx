@@ -27,6 +27,8 @@ export function CompanyPage() {
         title="Built on Italian engineering. Anchored in Bangladesh."
         machine={IMAGES.logo}
         machineAlt="IFEL — IMA Far East Ltd. logo"
+        backdrop={IMAGES.officialFactoryAerial}
+        backdropAlt="IMA SpA Headquarters in Brescia, Italy"
         watermark="1977"
       />
 

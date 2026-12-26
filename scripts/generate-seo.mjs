@@ -46,6 +46,11 @@ for (const block of machineBlocks) {
 const staticRoutes = [
   { path: '/', priority: '1.0', changefreq: 'weekly', image: '/og-cover.png', title: 'IMA Far East Ltd. — Italian Garment Machinery Bangladesh' },
   { path: '/machines', priority: '0.95', changefreq: 'weekly', image: '/og-cover.png', title: 'Complete 75-Machine Industrial Catalog — IMA Far East Ltd.' },
+  { path: '/brands/ima', priority: '0.92', changefreq: 'weekly', image: '/images/catalog/ima-890b.webp', title: 'IMA SpA Italy — Automated Cutting Room & Phoenix Spreaders' },
+  { path: '/brands/rotondi', priority: '0.92', changefreq: 'weekly', image: '/images/catalog/rotondi-fusing-sm120.webp', title: 'ROTONDI Group Milan — Continuous Fusing & Shirt Finishing' },
+  { path: '/brands/framis', priority: '0.92', changefreq: 'weekly', image: '/images/catalog/framis-mphk40-vacuum.webp', title: 'FRAMIS ITALIA SpA — NoSo Seamless Bonding & Heat Presses' },
+  { path: '/brands/newtech', priority: '0.92', changefreq: 'weekly', image: '/images/catalog/newtech-3000-11.webp', title: 'New-tecH Sewing Automats — Jacket, Jeans & Knitwear CNC Robotics' },
+  { path: '/brands/nexia', priority: '0.92', changefreq: 'weekly', image: '/images/catalog/nexia-ns420-wave.webp', title: 'NEXIA Srl Italy — Smart Eco Denim Laundry, Ozone & Laser' },
   { path: '/solutions', priority: '0.85', changefreq: 'monthly', image: '/images/ima-detail-syncro.webp', title: 'Eight Turnkey Garment Factory Solutions — IMA Far East Ltd.' },
   { path: '/service', priority: '0.85', changefreq: 'monthly', image: '/images/ima-detail-zephiro-head.webp', title: '24/7 Service & OEM Spare Parts Bangladesh — IMA Far East Ltd.' },
   { path: '/about', priority: '0.85', changefreq: 'monthly', image: '/og-cover.png', title: 'About IMA Far East Ltd. (IFEL) — Dhaka Bangladesh' },

@@ -48,6 +48,8 @@ export function ServicePage() {
         intro="Every IMA machine installed in Bangladesh is supported by factory-trained specialists with direct escalation to Brescia, Italy."
         machine={IMAGES.detailZephiroHead}
         machineAlt="IMA Zephiro 50 cutting head"
+        backdrop={IMAGES.officialLabTeam}
+        backdropAlt="IMA SpA factory engineers inspecting cutting machinery"
         watermark="24/7"
       >
         <div className="mt-8 flex flex-wrap gap-3">

@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
   Expand,
   MapPin,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   Sparkles,
@@ -19,6 +21,8 @@ export function GalleryPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
 
   const currentItem = GALLERY_ITEMS[currentIndex] ?? GALLERY_ITEMS[0];
 
@@ -36,13 +40,32 @@ export function GalleryPage() {
         setCurrentIndex((prev) => (prev + 1) % GALLERY_ITEMS.length);
       } else if (e.key === 'ArrowLeft') {
         setCurrentIndex((prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
-      } else if (e.key === 'Escape' && lightboxOpen) {
+      } else if (e.key === 'Escape' && lightboxOpen && !document.fullscreenElement) {
         setLightboxOpen(false);
       }
     };
+    const onFsChange = () => {
+      setIsNativeFullscreen(Boolean(document.fullscreenElement));
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('fullscreenchange', onFsChange);
+    };
   }, [lightboxOpen]);
+
+  const toggleBrowserFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement && lightboxRef.current?.requestFullscreen) {
+        await lightboxRef.current.requestFullscreen();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen denial on restricted embeds
+    }
+  };
 
   const goPrev = () => {
     setCurrentIndex((prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
@@ -303,37 +326,66 @@ export function GalleryPage() {
       {/* Fullscreen Lightbox Modal */}
       {lightboxOpen && (
         <div
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-ink/95 p-6 text-ink-foreground backdrop-blur-xl animate-fade-in"
+          ref={lightboxRef}
+          className="fixed inset-0 z-[120] flex h-[100dvh] w-screen flex-col justify-between bg-ink/98 p-4 sm:p-6 text-ink-foreground backdrop-blur-xl animate-fade-in"
           role="dialog"
           aria-modal="true"
-          onClick={() => setLightboxOpen(false)}
+          onClick={() => {
+            if (document.fullscreenElement) {
+              document.exitFullscreen().catch(() => undefined);
+            }
+            setLightboxOpen(false);
+          }}
         >
           <div
-            className="flex items-center justify-between"
+            className="flex items-center justify-between gap-3 border-b border-white/10 pb-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="eyebrow text-ink-muted">
+            <p className="truncate eyebrow text-ink-muted">
               {String(currentIndex + 1).padStart(2, '0')} /{' '}
               {String(GALLERY_ITEMS.length).padStart(2, '0')} — {currentItem.title}
             </p>
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(false)}
-              className="glass inline-flex size-10 items-center justify-center rounded-full hover:bg-glass-strong cursor-pointer"
-              aria-label="Close fullscreen"
-            >
-              <X className="size-5" />
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleBrowserFullscreen}
+                className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
+                aria-label={isNativeFullscreen ? 'Exit browser fullscreen' : 'Enter browser fullscreen'}
+              >
+                {isNativeFullscreen ? (
+                  <>
+                    <Minimize2 className="size-4" /> Exit Fullscreen
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="size-4" /> Browser Fullscreen
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => undefined);
+                  }
+                  setLightboxOpen(false);
+                }}
+                className="glass inline-flex size-10 items-center justify-center rounded-full hover:bg-glass-strong cursor-pointer"
+                aria-label="Close fullscreen"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
           </div>
 
           <div
-            className="relative my-auto flex items-center justify-center"
+            className="relative my-auto flex flex-1 items-center justify-center overflow-hidden py-3"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={goPrev}
-              className="glass absolute left-2 z-10 inline-flex size-12 items-center justify-center rounded-full hover:bg-glass-strong cursor-pointer"
+              className="glass hidden sm:inline-flex absolute left-2 z-10 size-12 items-center justify-center rounded-full hover:bg-glass-strong cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft className="size-6" />
@@ -342,12 +394,12 @@ export function GalleryPage() {
               src={currentItem.src}
               alt={currentItem.title}
               referrerPolicy="no-referrer"
-              className="max-h-[78vh] max-w-[88vw] rounded-2xl object-contain shadow-2xl"
+              className="max-h-[65dvh] sm:max-h-[75vh] w-full max-w-[92vw] sm:max-w-[85vw] rounded-2xl object-contain shadow-2xl"
             />
             <button
               type="button"
               onClick={goNext}
-              className="glass absolute right-2 z-10 inline-flex size-12 items-center justify-center rounded-full hover:bg-glass-strong cursor-pointer"
+              className="glass hidden sm:inline-flex absolute right-2 z-10 size-12 items-center justify-center rounded-full hover:bg-glass-strong cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight className="size-6" />
@@ -355,11 +407,34 @@ export function GalleryPage() {
           </div>
 
           <div
-            className="mx-auto max-w-2xl text-center"
+            className="mx-auto flex w-full max-w-3xl flex-col items-center gap-3 border-t border-white/10 pt-3 text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="font-display text-xl">{currentItem.title}</p>
-            <p className="mt-1 text-sm text-ink-muted">{currentItem.description}</p>
+            <div className="flex sm:hidden items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={goPrev}
+                className="glass inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-white"
+              >
+                <ChevronLeft className="size-4" /> Prev
+              </button>
+              <span className="font-mono text-xs text-white/70 tabular-nums">
+                {String(currentIndex + 1).padStart(2, '0')} / {String(GALLERY_ITEMS.length).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                onClick={goNext}
+                className="glass inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-white"
+              >
+                Next <ChevronRight className="size-4" />
+              </button>
+            </div>
+            <div>
+              <p className="font-display text-lg sm:text-xl">{currentItem.title}</p>
+              <p className="mt-1 text-xs sm:text-sm text-ink-muted line-clamp-2 sm:line-clamp-none">
+                {currentItem.description}
+              </p>
+            </div>
           </div>
         </div>
       )}

@@ -1,6 +1,18 @@
 import { ArrowUp, Globe, MessageCircle } from 'lucide-react';
+import { BRAND_CONSTELLATION_NODES } from '../../data/brands';
 import { IMAGES, MACHINES, SITE_INFO } from '../../data/machines';
 import { Link } from '../../router';
+
+const FOOTER_FLAGSHIPS = [
+  { slug: 'typhoon-70', name: 'Typhoon 70 CNC Cutter' },
+  { slug: '890b-phoenix', name: '890B Phoenix Spreader' },
+  { slug: '892-mithos', name: '892 Mithos 4WD Spreader' },
+  { slug: 'rotondi-fp-touch-series', name: 'Rotondi FP Touch Fusing' },
+  { slug: 'framis-mxc-205-d-se-weld-cut', name: 'Framis MXC Weld & Cut' },
+  { slug: 'newtech-3000-11-back-pocket-setter', name: 'New-tecH 3000-11 Pocket Setter' },
+  { slug: 'nexia-nray4-dual-laser-mannequin', name: 'NEXIA NRAY4 Dual Laser' },
+  { slug: 'syncro-modular-line', name: 'Syncro Modular Table Line' },
+];
 
 export function SiteFooter() {
   return (
@@ -23,16 +35,30 @@ export function SiteFooter() {
 
           <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <p className="mb-5 text-sm text-ink-muted">Machines (All 10 Fleet)</p>
-              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {MACHINES.map((machine) => (
+              <p className="mb-5 text-sm text-ink-muted">
+                Principal Brand Websites &amp; Flagships ({MACHINES.length} Models)
+              </p>
+              <div className="mb-5 space-y-2 border-b border-ink-border pb-4">
+                {BRAND_CONSTELLATION_NODES.map((b) => (
+                  <Link
+                    key={b.id}
+                    to={`/brands/${b.id}`}
+                    className="flex items-center justify-between text-sm font-medium text-white hover:underline"
+                  >
+                    <span>{b.fullName}</span>
+                    <span className="font-mono text-xs text-ink-muted tabular-nums">→</span>
+                  </Link>
+                ))}
+              </div>
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {FOOTER_FLAGSHIPS.map((machine) => (
                   <li key={machine.slug}>
                     <Link
                       to="/machines/$slug"
                       params={{ slug: machine.slug }}
-                      className="text-sm hover:underline"
+                      className="text-xs text-ink-muted hover:text-white hover:underline"
                     >
-                      {machine.name.replace('IMA ', '')}
+                      {machine.name}
                     </Link>
                   </li>
                 ))}
@@ -171,8 +197,16 @@ export function SiteFooter() {
 
           <div className="mt-14 space-y-3 text-sm text-ink-muted">
             <p>
-              © 2026 IMA Far East Ltd. Liaison office of IMA SpA, Palazzolo sull'Oglio (Brescia),
-              Italy.
+              © 2026 IMA Far East Ltd. Liaison office of{' '}
+              <a
+                href="https://www.imaitaly.biz/en/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/85 underline decoration-white/30 hover:text-white"
+              >
+                IMA SpA, Palazzolo sull&apos;Oglio (Brescia), Italy
+              </a>
+              .
             </p>
             <p className="max-w-4xl text-xs leading-relaxed">
               Specifications are indicative and depend on configuration, fabric and working width.

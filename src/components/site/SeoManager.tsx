@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { MACHINES, SITE_INFO, getMachineBySlug } from '../../data/machines';
+import { getBrandById, getMachinesForBrand } from '../../data/brands';
 
 interface SeoMeta {
   title: string;
@@ -185,6 +186,68 @@ export function SeoManager({ cleanPath }: { cleanPath: string }) {
         meta = {
           title: 'Machine Not Found — IMA Far East Ltd.',
           description: 'The requested industrial machine model was not found in our catalog.',
+          keywords: 'IMA Far East Ltd, garment machinery Bangladesh',
+          image: defaultOgImage,
+          ogType: 'website',
+          robots: 'noindex, follow',
+          jsonLd: [],
+        };
+      }
+    } else if (cleanPath.startsWith('/brands/')) {
+      const brandId = cleanPath.slice('/brands/'.length);
+      const brand = getBrandById(brandId);
+      if (brand) {
+        const brandMachines = getMachinesForBrand(brand.brandKey);
+        const leadImg = brand.showcaseMachines[0]?.image
+          ? `${origin}${brand.showcaseMachines[0].image}`
+          : defaultOgImage;
+        meta = {
+          title: `${brand.fullName} (${brandMachines.length} Machines) — IMA Far East Ltd.`,
+          description: `${brand.fullName} (${brand.origin}): ${brand.tagline}. Official Bangladesh distributor & 24/7 engineering support by IMA Far East Ltd.`.slice(
+            0,
+            160,
+          ),
+          keywords: `${brand.shortName}, ${brand.brandKey}, ${brand.categories.join(', ')}, ${brand.origin}, IMA Far East Ltd Bangladesh`,
+          image: leadImg,
+          ogType: 'website',
+          robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+          jsonLd: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'CollectionPage',
+              name: brand.fullName,
+              url: canonicalUrl,
+              description: brand.heroSummary,
+              about: {
+                '@type': 'Brand',
+                name: brand.brandKey,
+                logo: `${origin}${brand.logoUrl}`,
+              },
+              mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: brandMachines.length,
+                itemListElement: brandMachines.slice(0, 12).map((m, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  url: `${origin}/machines/${m.slug}`,
+                  name: m.name,
+                })),
+              },
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+                { '@type': 'ListItem', position: 2, name: brand.shortName, item: canonicalUrl },
+              ],
+            },
+          ],
+        };
+      } else {
+        meta = {
+          title: 'Brand Not Found — IMA Far East Ltd.',
+          description: 'The requested machinery brand website was not found.',
           keywords: 'IMA Far East Ltd, garment machinery Bangladesh',
           image: defaultOgImage,
           ogType: 'website',

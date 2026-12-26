@@ -3,7 +3,7 @@ import { IMAGES } from '../../data/machines';
 
 let hasPlayedIntro = false;
 const WORDS = ['IMA', 'FAR', 'EAST', 'LTD.'];
-const INTRO_DURATION_MS = 3000;
+const INTRO_DURATION_MS = 3200;
 
 export function CinematicIntro({
   forcePlay = false,
@@ -27,6 +27,7 @@ export function CinematicIntro({
   useEffect(() => {
     if (!forcePlay && hasPlayedIntro) return;
     setState('play');
+    setProgress(0);
     document.documentElement.style.overflow = 'hidden';
 
     const startTime = performance.now();
@@ -44,6 +45,7 @@ export function CinematicIntro({
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ') {
+        e.preventDefault();
         finish();
       }
     };
@@ -64,8 +66,7 @@ export function CinematicIntro({
 
   return (
     <div
-      onClick={finish}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040710] text-white cursor-pointer ${
+      className={`fixed inset-0 z-[100] flex flex-col bg-ink text-ink-foreground ${
         state === 'exit' ? 'animate-intro-exit' : ''
       }`}
       onAnimationEnd={(e) => {
@@ -73,34 +74,38 @@ export function CinematicIntro({
       }}
       role="presentation"
     >
-      {/* Subtle Luxury Ambient Glow */}
-      <div className="pointer-events-none absolute inset-0 studio-luxury opacity-80 animate-intro-glow" />
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[420px] sm:size-[580px] rounded-full blur-3xl opacity-55"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(59,130,246,0.14) 45%, rgba(206,43,55,0.18) 75%, transparent 100%)',
-        }}
-      />
+      {/* Subtle Ambient Studio Glow */}
+      <div className="pointer-events-none absolute inset-0 studio-luxury opacity-75 animate-intro-glow" />
 
-      {/* Centered Company Logo & Company Name Only */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center">
+      {/* Top Skip Button */}
+      <div className="site-container relative z-10 flex items-center justify-end pt-6 sm:pt-8">
+        <button
+          type="button"
+          onClick={finish}
+          className="eyebrow shrink-0 min-h-[40px] rounded-full border border-glass-border bg-glass px-4 py-2 text-ink-foreground transition-colors hover:bg-glass-strong cursor-pointer"
+        >
+          Skip intro
+        </button>
+      </div>
+
+      {/* Centered Logo & Company Name Only */}
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-12 text-center">
         <div
-          className="mb-7 relative flex items-center justify-center animate-intro-fade-up"
+          className="relative mb-6 sm:mb-7 flex items-center justify-center animate-intro-fade-up"
           style={{ animationDelay: '0.05s' }}
         >
-          <div className="absolute -inset-6 rounded-full bg-emerald-500/20 blur-2xl animate-pulse" />
+          <div className="absolute -inset-6 rounded-full bg-signal/15 blur-2xl animate-pulse" />
           <img
             src={IMAGES.ifelLogo}
             alt="IMA Far East Ltd."
             referrerPolicy="no-referrer"
-            className="relative size-36 sm:size-44 md:size-52 object-contain drop-shadow-[0_14px_42px_rgba(0,0,0,0.75)]"
+            className="relative size-32 sm:size-44 md:size-52 object-contain drop-shadow-[0_14px_42px_rgba(0,0,0,0.7)]"
           />
         </div>
 
         <h1
           aria-label="IMA FAR EAST LTD."
-          className="wordmark flex flex-wrap justify-center gap-x-[0.42em] gap-y-2 text-[clamp(1.65rem,5vw,5.25rem)] leading-none text-white animate-intro-track"
+          className="wordmark flex flex-wrap justify-center gap-x-[0.45em] gap-y-2 text-[clamp(1.65rem,4.8vw,5.25rem)] leading-none text-white animate-intro-track"
         >
           {WORDS.map((word) => (
             <span key={word} className="inline-flex" aria-hidden={true}>
@@ -121,7 +126,7 @@ export function CinematicIntro({
         </h1>
 
         {/* Clean Tricolore Underline Progress Bar */}
-        <div className="mt-8 h-[3px] w-[min(360px,70vw)] overflow-hidden rounded-full bg-white/15">
+        <div className="mt-8 h-[3px] w-[min(360px,70vw)] overflow-hidden rounded-full bg-ink-foreground/15">
           <div
             className="h-full bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] transition-all duration-75 ease-linear"
             style={{ width: `${progress}%` }}

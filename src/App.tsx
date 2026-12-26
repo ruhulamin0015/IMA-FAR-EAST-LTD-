@@ -16,6 +16,10 @@ import { CompanyPage } from './pages/CompanyPage';
 import { AboutPage } from './pages/AboutPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
+import { BrandWebsitePage } from './pages/BrandWebsitePage';
+import { CustomerWorkspaceProvider } from './context/CustomerWorkspaceContext';
+import { GlobalCustomerTools } from './components/site/GlobalCustomerTools';
+import { IfelAssistantBot } from './components/site/IfelAssistantBot';
 
 function NotFoundPage() {
   return (
@@ -51,6 +55,9 @@ function AppRoutes() {
   } else if (cleanPath.startsWith('/machines/')) {
     const slug = cleanPath.slice('/machines/'.length);
     content = <MachineDetailPage slug={slug} />;
+  } else if (cleanPath.startsWith('/brands/')) {
+    const brandId = cleanPath.slice('/brands/'.length);
+    content = <BrandWebsitePage brandId={brandId} />;
   } else if (cleanPath === '/about') {
     content = <AboutPage />;
   } else if (cleanPath === '/gallery') {
@@ -71,6 +78,8 @@ function AppRoutes() {
       <SiteHeader />
       <main>{content}</main>
       <SiteFooter />
+      <GlobalCustomerTools />
+      <IfelAssistantBot />
     </>
   );
 }
@@ -78,7 +87,9 @@ function AppRoutes() {
 export default function App() {
   return (
     <RouterProvider>
-      <AppRoutes />
+      <CustomerWorkspaceProvider>
+        <AppRoutes />
+      </CustomerWorkspaceProvider>
     </RouterProvider>
   );
 }

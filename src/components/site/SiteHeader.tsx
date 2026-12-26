@@ -3,8 +3,14 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronRight,
+  ClipboardList,
+  Mail,
+  MapPin,
+  Maximize2,
   Menu,
+  Minimize2,
   Phone,
+  Search,
   ShieldCheck,
   Sparkles,
   Wrench,
@@ -20,6 +26,7 @@ import {
   SITE_INFO,
 } from '../../data/machines';
 import { Link, useRouter } from '../../router';
+import { useCustomerWorkspace } from '../../context/CustomerWorkspaceContext';
 
 type MegaPanelKey = 'machines' | 'solutions' | 'company' | null;
 
@@ -91,6 +98,7 @@ const TURNKEY_SOLUTIONS_PREVIEW = [
 export function SiteHeader() {
   const { pathname } = useRouter();
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const { setFinderOpen, setRfqOpen, rfqTotalUnits } = useCustomerWorkspace();
 
   const [scrolled, setScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<MegaPanelKey>(null);
@@ -98,8 +106,29 @@ export function SiteHeader() {
   const [hoveredMachineSlug, setHoveredMachineSlug] = useState<string>(MACHINES[0].slug);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [mobileExpandedSection, setMobileExpandedSection] = useState<MegaPanelKey>('machines');
+  const [isBrowserFullscreen, setIsBrowserFullscreen] = useState(false);
 
   const closeTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsBrowserFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleBrowserFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen denial in sandboxed iframes gracefully
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -159,10 +188,10 @@ export function SiteHeader() {
           : 'shade-header text-ink-foreground'
       }`}
     >
-      {/* Subtle Top Italian Tricolore Hairline */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#009246] via-white/90 to-[#CE2B37]" />
+      {/* Whisper-clean monochrome top hairline */}
+      <div className="h-px w-full bg-white/10" />
 
-      <div className="site-container flex h-20 items-center justify-between gap-4">
+      <div className="site-container flex h-16 sm:h-20 items-center justify-between gap-2 sm:gap-4">
         {/* Zone 1: Official IFEL Emblem + Wordmark */}
         <Link
           to="/"
@@ -170,16 +199,16 @@ export function SiteHeader() {
             setActiveMega(null);
             setMobileNavOpen(false);
           }}
-          className="flex shrink-0 items-center gap-3 group"
+          className="flex min-w-0 shrink items-center gap-2 sm:gap-3 group"
           aria-label="IMA Far East Ltd. home"
         >
           <img
             src={IMAGES.ifelLogo}
             alt="IFEL Logo"
             referrerPolicy="no-referrer"
-            className="size-10 sm:size-11 object-contain shrink-0 drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+            className="size-9 sm:size-11 object-contain shrink-0 drop-shadow-md transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="wordmark whitespace-nowrap text-[0.65rem] leading-none tracking-[0.22em] sm:text-xs xl:text-sm">
+          <span className="wordmark truncate whitespace-nowrap text-[0.62rem] leading-none tracking-[0.12em] sm:text-xs sm:tracking-[0.2em] xl:text-sm xl:tracking-[0.22em]">
             IMA FAR EAST LTD.
           </span>
         </Link>
@@ -187,7 +216,7 @@ export function SiteHeader() {
         {/* Zone 2: Full Desktop Top Bar Navigation (All 7 Sections + Interactive Mega Menu Triggers) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-1 xl:gap-2"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1.5"
         >
           {TOP_NAV_ITEMS.map((item) => {
             const isActive =
@@ -207,7 +236,7 @@ export function SiteHeader() {
                 <Link
                   to={item.to}
                   onClick={() => setActiveMega(null)}
-                  className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium transition-colors ${
+                  className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 xl:px-3 py-2 text-[12px] xl:text-sm font-medium transition-colors ${
                     isActive || isMegaOpen
                       ? 'text-white'
                       : 'text-white/75 hover:text-white'
@@ -223,9 +252,9 @@ export function SiteHeader() {
                   )}
                   {/* Active Underline Indicator */}
                   <span
-                    className={`pointer-events-none absolute inset-x-2.5 -bottom-1 h-[2px] rounded-full transition-all duration-200 ${
+                    className={`pointer-events-none absolute inset-x-2 -bottom-1 h-[2px] transition-all duration-200 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#009246] via-white to-[#CE2B37] opacity-100'
+                        ? 'bg-signal opacity-100'
                         : isMegaOpen
                           ? 'bg-white/60 opacity-100'
                           : 'opacity-0'
@@ -237,14 +266,59 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Zone 3: Direct Hotline & Responsive Tablet/Mobile Toggle */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        {/* Zone 3: Quick Finder, Line Quote Shortlist, Fullscreen, Hotline & Mobile Toggle */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => setFinderOpen(true)}
+            className="inline-flex min-h-[40px] items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-md border border-white/15 bg-white/[0.04] px-2.5 sm:px-3 py-2 text-xs font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.09] cursor-pointer"
+            aria-label="Search all 75 machines and brands"
+          >
+            <Search className="size-3.5 text-white/80" />
+            <span className="hidden sm:inline">Find Machine</span>
+            <kbd className="hidden 2xl:inline rounded border border-white/15 bg-black/30 px-1.5 py-0.5 font-mono text-[10px] text-white/60">
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRfqOpen(true)}
+            className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-md border border-white/15 bg-white/[0.04] px-2.5 sm:px-3 py-2 text-xs font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.09] cursor-pointer"
+            aria-label="Open Line Quote Builder"
+          >
+            <ClipboardList className="size-3.5 text-signal" />
+            <span className="hidden sm:inline">Quote</span>
+            {rfqTotalUnits > 0 && (
+              <span className="rounded-sm bg-signal px-1.5 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                {rfqTotalUnits}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleBrowserFullscreen}
+            className="hidden md:inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-2 text-xs font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.09] cursor-pointer"
+            aria-label={isBrowserFullscreen ? 'Exit full screen mode' : 'Enter full screen mode'}
+            title={isBrowserFullscreen ? 'Exit full screen' : 'Full screen mode'}
+          >
+            {isBrowserFullscreen ? (
+              <Minimize2 className="size-3.5 text-white" />
+            ) : (
+              <Maximize2 className="size-3.5 text-white/80" />
+            )}
+            <span className="hidden 2xl:inline">
+              {isBrowserFullscreen ? 'Exit Full' : 'Fullscreen'}
+            </span>
+          </button>
+
           <a
             href={SITE_INFO.phoneHref}
-            className="hidden xl:inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.08] tabular-nums"
+            className="hidden 2xl:inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-md border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.08] tabular-nums"
             aria-label={`Call 24/7 Hotline ${SITE_INFO.phone}`}
           >
-            <Phone className="size-3.5 text-[#009246]" />
+            <Phone className="size-3.5 text-white/80" />
             <span>{SITE_INFO.phone}</span>
           </a>
 
@@ -252,12 +326,12 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileNavOpen((prev) => !prev)}
-            className="inline-flex lg:hidden items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-white/15 cursor-pointer"
+            className="inline-flex lg:hidden min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 sm:px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-white/15 cursor-pointer"
             aria-expanded={mobileNavOpen}
             aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'}
           >
             {mobileNavOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-            <span>{mobileNavOpen ? 'Close' : 'Navigation'}</span>
+            <span>{mobileNavOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </div>
@@ -644,7 +718,38 @@ export function SiteHeader() {
           RESPONSIVE TABLET & MOBILE NAVIGATION DRAWER
          ===================================================================== */}
       {mobileNavOpen && (
-        <div className="lg:hidden max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-[#090b0f] px-6 py-6 text-white shadow-2xl">
+        <div className="lg:hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-white/10 bg-[#090b0f] px-4 sm:px-6 py-5 text-white shadow-2xl">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleBrowserFullscreen}
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-white hover:bg-white/12 cursor-pointer"
+            >
+              {isBrowserFullscreen ? (
+                <>
+                  <Minimize2 className="size-4 text-emerald-400" />
+                  Exit Fullscreen
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="size-4 text-emerald-400" />
+                  Full Screen View
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                setFinderOpen(true);
+              }}
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-white hover:bg-white/12 cursor-pointer"
+            >
+              <Search className="size-4 text-emerald-400" />
+              Find Machine
+            </button>
+          </div>
+
           <ul className="divide-y divide-white/10">
             {TOP_NAV_ITEMS.map((item) => {
               const isActive =
@@ -655,11 +760,11 @@ export function SiteHeader() {
 
               return (
                 <li key={item.to} className="py-2.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <Link
                       to={item.to}
                       onClick={() => setMobileNavOpen(false)}
-                      className={`font-display text-xl transition-colors ${
+                      className={`font-display text-lg sm:text-xl py-1 transition-colors ${
                         isActive ? 'text-[#009246]' : 'text-white hover:text-white/80'
                       }`}
                     >
@@ -673,7 +778,7 @@ export function SiteHeader() {
                             prev === item.megaKey ? null : item.megaKey!
                           )
                         }
-                        className="inline-flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/75"
+                        className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/75"
                         aria-label={`Toggle ${item.label} submenu`}
                       >
                         <ChevronDown
@@ -687,22 +792,22 @@ export function SiteHeader() {
 
                   {/* Mobile Expandable Machines Submenu */}
                   {item.megaKey === 'machines' && isExpanded && (
-                    <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:grid-cols-2">
+                    <div className="mt-3 grid max-h-[260px] overflow-y-auto grid-cols-1 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:grid-cols-2">
                       {MACHINES.map((m, idx) => (
                         <Link
                           key={m.slug}
                           to="/machines/$slug"
                           params={{ slug: m.slug }}
                           onClick={() => setMobileNavOpen(false)}
-                          className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs text-white/80 hover:bg-white/10 hover:text-white"
+                          className="flex min-h-[40px] items-center justify-between rounded-lg px-2.5 py-2 text-xs text-white/80 hover:bg-white/10 hover:text-white"
                         >
-                          <span>
+                          <span className="truncate">
                             <strong className="font-mono text-[#009246] tabular-nums">
                               {String(idx + 1).padStart(2, '0')}
                             </strong>{' '}
                             {m.name.replace('IMA ', '')}
                           </span>
-                          <ChevronRight className="size-3.5 text-white/40" />
+                          <ChevronRight className="size-3.5 shrink-0 text-white/40" />
                         </Link>
                       ))}
                     </div>
@@ -716,15 +821,15 @@ export function SiteHeader() {
                           key={sol.n}
                           to="/solutions"
                           onClick={() => setMobileNavOpen(false)}
-                          className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-white/80 hover:bg-white/10"
+                          className="flex min-h-[40px] items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-white/80 hover:bg-white/10"
                         >
-                          <span>
+                          <span className="truncate">
                             <strong className="font-mono text-[#CE2B37] tabular-nums">
                               {sol.n}
                             </strong>{' '}
                             {sol.title}
                           </span>
-                          <ChevronRight className="size-3.5 text-white/40" />
+                          <ChevronRight className="size-3.5 shrink-0 text-white/40" />
                         </Link>
                       ))}
                     </div>
@@ -740,14 +845,14 @@ export function SiteHeader() {
                         <Link
                           to="/company"
                           onClick={() => setMobileNavOpen(false)}
-                          className="rounded-lg bg-white/10 px-3 py-1.5 text-white"
+                          className="rounded-lg bg-white/10 px-3 py-2 text-white"
                         >
                           Leadership &amp; Heritage
                         </Link>
                         <Link
                           to="/service"
                           onClick={() => setMobileNavOpen(false)}
-                          className="rounded-lg bg-white/10 px-3 py-1.5 text-white"
+                          className="rounded-lg bg-white/10 px-3 py-2 text-white"
                         >
                           26 Engineers Roster
                         </Link>
@@ -759,25 +864,41 @@ export function SiteHeader() {
             })}
           </ul>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
-                24/7 Engineering Hotline
+          <div className="mt-6 space-y-4 border-t border-white/10 pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
+                  24/7 Engineering Hotline
+                </p>
+                <a
+                  href={SITE_INFO.phoneHref}
+                  className="mt-1 block font-mono text-base text-white hover:underline tabular-nums"
+                >
+                  {SITE_INFO.phone}
+                </a>
+              </div>
+              <Link
+                to="/contact"
+                onClick={() => setMobileNavOpen(false)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#CE2B37] px-5 py-2.5 text-xs font-semibold text-white"
+              >
+                Book a Factory Audit
+              </Link>
+            </div>
+
+            <div className="grid gap-2 border-t border-white/10 pt-4 text-xs text-white/70 sm:grid-cols-2">
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-0.5 size-3.5 shrink-0 text-emerald-400" />
+                <span>{SITE_INFO.address}</span>
               </p>
               <a
-                href={SITE_INFO.phoneHref}
-                className="mt-1 block font-mono text-base text-white hover:underline tabular-nums"
+                href={`mailto:${SITE_INFO.email}`}
+                className="flex items-center gap-2 text-white/80 hover:text-white"
               >
-                {SITE_INFO.phone}
+                <Mail className="size-3.5 shrink-0 text-emerald-400" />
+                <span>{SITE_INFO.email}</span>
               </a>
             </div>
-            <Link
-              to="/contact"
-              onClick={() => setMobileNavOpen(false)}
-              className="rounded-xl bg-[#CE2B37] px-5 py-2.5 text-xs font-semibold text-white"
-            >
-              Book a Factory Audit
-            </Link>
           </div>
         </div>
       )}

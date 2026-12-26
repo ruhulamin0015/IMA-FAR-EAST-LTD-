@@ -85,6 +85,8 @@ export function SolutionsPage() {
         intro="From IMA Syncro cutting rooms and Rotondi shirt finishing to Framis Italia NoSo® bonding and New-tecH jacket, denim & knitwear automation."
         machine={IMAGES.detailSyncro}
         machineAlt="IMA Syncro modular cutting tables"
+        backdrop={IMAGES.officialSyncroLine}
+        backdropAlt="IMA Syncro Cutting Room complete automated production line"
         watermark="Syncro"
       />
 

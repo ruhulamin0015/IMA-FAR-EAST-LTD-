@@ -51,6 +51,15 @@ export function AboutPage() {
       {/* Hero Banner with IFEL Logo & Full Name */}
       <section className="relative min-h-[84svh] overflow-hidden bg-ink text-ink-foreground flex items-end">
         <div className="absolute inset-0 studio" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src={IMAGES.officialFactoryAerial}
+            alt="IMA SpA Headquarters in Palazzolo sull'Oglio (Brescia), Italy"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover object-right opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/40 md:bg-gradient-to-r md:from-ink md:via-ink/82 md:via-[52%] md:to-ink/25" />
+        </div>
         <div className="pointer-events-none absolute inset-x-0 top-24 flex justify-center overflow-hidden px-6">
           <p
             aria-hidden={true}
