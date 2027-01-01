@@ -220,7 +220,7 @@ export const BRAND_CONSTELLATION_NODES: BrandNodeConfig[] = [
       },
       {
         name: '892 Mithos 4WD Spreader',
-        image: '/images/polished/ima-892-mithos.png',
+        image: '/images/polished/ima-892-mithos.webp',
         category: 'Spreaders',
         slug: '892-mithos',
       },
@@ -536,7 +536,7 @@ export const BRAND_CONSTELLATION_NODES: BrandNodeConfig[] = [
       },
       {
         name: 'NRAY 4 Dual Laser Cabin',
-        image: '/images/polished/nexia-nray4.png',
+        image: '/images/polished/nexia-nray4.webp',
         category: 'Smart Laundry & Laser',
         slug: 'nexia-nray4-dual-laser-mannequin',
       },
@@ -628,13 +628,13 @@ export const BRAND_CONSTELLATION_NODES: BrandNodeConfig[] = [
       },
       {
         name: '2025-1 Jacket Pocket Welt',
-        image: '/images/polished/newtech-2025.png',
+        image: '/images/polished/newtech-2025.webp',
         category: 'Jacket Automation',
         slug: 'newtech-2025-2250-jacket-pocket-welting',
       },
       {
         name: '3500-20 Kangaroo Pocket',
-        image: '/images/polished/newtech-3500-20.png',
+        image: '/images/polished/newtech-3500-20.webp',
         category: 'Knitwear Automation',
         slug: 'newtech-3500-20-kangaroo-3000-13-knit-pocket',
       },

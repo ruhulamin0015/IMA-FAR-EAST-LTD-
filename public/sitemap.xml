@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://imabangla.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/brands/ima</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/brands/rotondi</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/brands/framis</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/brands/newtech</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/brands/nexia</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -73,7 +73,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/solutions</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/service</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/about</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/company</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/gallery</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
@@ -123,7 +123,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/contact</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -133,7 +133,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/typhoon-70</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -143,7 +143,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/zephiro-50</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/tempest-plus</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/single-ply-conveyor</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -173,17 +173,17 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/892-mithos</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://imabangla.com/images/catalog/ima-892-mithos.webp</image:loc>
+      <image:loc>https://imabangla.com/images/polished/ima-892-mithos.webp</image:loc>
       <image:title>IMA 892 Mithos — IMA Far East Ltd. Bangladesh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://imabangla.com/machines/890b-phoenix</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -193,7 +193,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/890h-heavy-duty</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -203,7 +203,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/890l-phoenix-light</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -213,7 +213,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/890c-turntable</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/890xl-phoenix-extra-large</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/890t-phoenix-tubular</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -243,7 +243,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/890d-dual-spreader-feeder</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -253,7 +253,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/syncro-modular-line</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -263,7 +263,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/air-cushion-table</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/ima-826-transfer-table</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -283,7 +283,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/ima-837-pin-table</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -293,17 +293,17 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/ima-839-multilevel-conveyor</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://imabangla.com/images/ima-official/table-839-main.jpg</image:loc>
+      <image:loc>https://imabangla.com/images/polished/ima-839.webp</image:loc>
       <image:title>IMA 839 3-Level Multilevel Conveyor Table — IMA Far East Ltd. Bangladesh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-fp-touch-series</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -313,7 +313,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-fp183-multi-lane-stacker</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -323,7 +323,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-g-mg-fusing-series</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -333,7 +333,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-mg-compact-fusing-series</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -343,7 +343,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-sh5-sh10-collar-fusing</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-sr3100-arsh-shirt-finishing</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -363,7 +363,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-arsh-double-dummy-press</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -373,7 +373,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-18rd-vv-collar-cuff-carousel</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -383,7 +383,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-bl-clp-crp-collar-cuff-press</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -393,7 +393,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-r6100-bl-clp-shirt-prep</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -403,7 +403,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/rotondi-apc3300-ironing-tables</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -413,7 +413,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mxc-205-d-se-weld-cut</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -423,7 +423,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mxc-208-210-binding-taping</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -433,7 +433,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mxc-210-d-se-weld-fold-taping</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -443,7 +443,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mx211-mxcmp01-continuous-folding</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -453,7 +453,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mxcmp01-dual-belt-joining</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -463,7 +463,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mu-281-ultrasonic</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -473,7 +473,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mp301hk-double-plate-press</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -483,7 +483,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mp301hk-mr900-lamination</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -493,7 +493,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mc201z-zipper-drift-welder</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -503,7 +503,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mc201z-mphk40-mphk18-presses</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -513,7 +513,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mphk32x-dual-ctype-press</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -523,7 +523,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mphk21-flat-hot-cool-press</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -533,7 +533,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/framis-mphk18-3d-curve-press</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -543,17 +543,17 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2025-2250-jacket-pocket-welting</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://imabangla.com/images/catalog/newtech-2025-1.webp</image:loc>
+      <image:loc>https://imabangla.com/images/polished/newtech-2025.webp</image:loc>
       <image:title>New-tecH 2025/1 Double/Single Welt Pocket Automat — IMA Far East Ltd. Bangladesh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2050-5-breast-welt-automat</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -563,7 +563,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2250-5-loader-welt-automat</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -573,7 +573,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-100-5-sleeve-setter-100-8-indexer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -583,7 +583,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-100-8-sleeve-buttonhole-indexer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -593,7 +593,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3600-handstitch-9820-eyelet</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -603,7 +603,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3800-9-3700-basting-lining</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -613,7 +613,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3300-1-flap-waistband-automat</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -623,7 +623,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2600-1-pocket-facing-automat</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -633,7 +633,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-9820-01-eyelet-430d-bartack</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -643,7 +643,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3000-11-back-pocket-setter</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -653,7 +653,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3000-12-watch-pocket-3000-6-dual</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -663,7 +663,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2800-8-j-stitch-fly-automat</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -673,7 +673,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2800-8-j-stitch-3200-2-hemming</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -683,7 +683,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-1600-10-double-serging-1600-4</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -693,7 +693,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-1600-10-serging-1500-8-sideseam-3110-waistband</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -703,7 +703,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2900-7-feed-off-arm-3110-1-waistband</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -713,7 +713,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-2900-2-5-6-bottom-hem-fly-serging</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -723,7 +723,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3000-1-3-nt254-beltloop-automats</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -733,17 +733,17 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3500-20-kangaroo-3000-13-knit-pocket</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://imabangla.com/images/catalog/newtech-3500-20.webp</image:loc>
+      <image:loc>https://imabangla.com/images/polished/newtech-3500-20.webp</image:loc>
       <image:title>New-tecH 3500/20 3-Axis Hoodie Kangaroo Pocket Setter — IMA Far East Ltd. Bangladesh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3000-13-tshirt-polo-pocket-setter</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -753,7 +753,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3500-10-bottom-hemmer-3500-1-placket</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -763,7 +763,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-3500-11-open-hemmer-3500-1-placket</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -773,7 +773,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/newtech-1500-7-tracksuit-2025-3-zip-welt</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -783,17 +783,17 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-ns420-520-alltogether-washer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://imabangla.com/images/catalog/nexia-ns420-alltogether.webp</image:loc>
+      <image:loc>https://imabangla.com/images/polished/nexia-ns420.webp</image:loc>
       <image:title>NEXIA NS 260 · NS 420 · NS 520 AllTogether® High-Spin Washer — IMA Far East Ltd. Bangladesh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-wave-ndrop-nebulizer-system</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -803,7 +803,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-neo3-ozone-nexstone-system</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -813,7 +813,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-nd420c-jet-dyeing-machine</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -823,7 +823,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-nd-ns-sampling-machines</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -833,7 +833,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-ndry200-circular-energy-dryer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -843,7 +843,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-ndry-industrial-rotary-dryer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -853,17 +853,17 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-nray4-dual-laser-mannequin</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://imabangla.com/images/catalog/nexia-nray4-dual-laser.webp</image:loc>
+      <image:loc>https://imabangla.com/images/polished/nexia-nray4.webp</image:loc>
       <image:title>NEXIA NRAY 4 Dual-Head Double Area CO₂ Laser Marking System — IMA Far East Ltd. Bangladesh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-nray3-nray2-laser-systems</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -873,7 +873,7 @@
   </url>
   <url>
     <loc>https://imabangla.com/machines/nexia-nitrogen-lcft-garment-dyeing</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
