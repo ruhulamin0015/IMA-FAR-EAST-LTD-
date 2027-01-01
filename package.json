@@ -12,9 +12,9 @@
     "seo:generate": "node scripts/generate-seo.mjs",
     "build": "node scripts/generate-seo.mjs && vite build",
     "preview": "vite preview",
-    "deploy:cloudflare": "npm run build && npx wrangler deploy",
-    "deploy:pages": "npm run build && npx wrangler pages deploy dist --project-name=ima-far-east-ltd",
-    "preview:cloudflare": "npm run build && npx wrangler dev",
+    "deploy:cloudflare": "npx wrangler deploy",
+    "deploy:pages": "npm run build && npx wrangler pages deploy dist --project-name=imafarestltd",
+    "preview:cloudflare": "npx wrangler dev",
     "clean": "rm -rf dist server.js .wrangler",
     "lint": "tsc --noEmit"
   },

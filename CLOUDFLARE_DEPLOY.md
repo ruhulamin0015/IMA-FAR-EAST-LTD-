@@ -77,3 +77,14 @@ Set `SITE_URL` (for example `https://imabangla.com`) in your Cloudflare build en
 1. Open `https://<your-domain>/api/health` — confirm `"ok": true` and `"aiConnected": true`.
 2. Open the **IFEL AI** bot in the bottom-right corner and ask about any machine or contact person.
 3. Refresh a deep route such as `https://<your-domain>/machines/typhoon-70` to confirm SPA routing works.
+
+## Troubleshooting: "Could not detect a directory containing static files"
+
+If Cloudflare's build log shows `No dependencies detected to cache`, an empty `Detected the following tools from environment:`, and `Could not detect a directory containing static files`:
+
+1. **Push the project files at the root of your GitHub repo** (so `package.json` and `wrangler.jsonc` are at the top level — or set **Settings → Build → Root directory** in Cloudflare to the subfolder that contains them).
+2. In **Settings → Build → Build configuration**, set:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+3. Confirm the Worker name matches `wrangler.jsonc` (`imafarestltd`).
+4. Add `GEMINI_API_KEY` under **Settings → Variables and Secrets** as a **Secret** so the IFEL AI chatbot connects live.
