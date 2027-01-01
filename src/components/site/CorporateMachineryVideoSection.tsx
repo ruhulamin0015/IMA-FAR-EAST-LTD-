@@ -69,7 +69,7 @@ const DOCUMENTARY_CHAPTERS: DocumentaryChapter[] = [
       { label: 'Compressed Lay', value: 'Up to 90 mm' },
       { label: 'IMA Fleet', value: '17 Machines' },
     ],
-    heroImage: '/images/catalog/ima-892-mithos.webp',
+    heroImage: '/images/polished/ima-892-mithos.png',
     secondaryImages: [
       { src: '/images/catalog/ima-890b.webp', label: 'Phoenix 890B Spreader' },
       { src: IMAGES.typhoon, label: 'Typhoon 70 CNC Cutter' },
@@ -140,8 +140,8 @@ const DOCUMENTARY_CHAPTERS: DocumentaryChapter[] = [
     ],
     heroImage: '/images/catalog/newtech-3000-11.webp',
     secondaryImages: [
-      { src: '/images/catalog/newtech-2025-1.webp', label: '2025-1 Jacket Welt' },
-      { src: '/images/catalog/newtech-3500-20.webp', label: '3500-20 Kangaroo Pocket' },
+      { src: '/images/polished/newtech-2025.png', label: '2025-1 Jacket Welt' },
+      { src: '/images/polished/newtech-3500-20.png', label: '3500-20 Kangaroo Pocket' },
       { src: '/images/catalog/newtech-2800-8.webp', label: '2800-8 J-Stitch Fly' },
     ],
     linkTo: '/machines/newtech-3000-11-back-pocket-setter',
@@ -163,7 +163,7 @@ const DOCUMENTARY_CHAPTERS: DocumentaryChapter[] = [
     ],
     heroImage: '/images/catalog/nexia-ns420-wave.webp',
     secondaryImages: [
-      { src: '/images/catalog/nexia-nray4-dual-laser.webp', label: 'NRAY 4 Dual Laser' },
+      { src: '/images/polished/nexia-nray4.png', label: 'NRAY 4 Dual Laser' },
       { src: '/images/catalog/nexia-ndry200-circular-energy.webp', label: 'NDRY 200 Dryer' },
       { src: '/images/catalog/nexia-nitrogen-dyeing.webp', label: 'NITROGEN® Dyeing' },
     ],

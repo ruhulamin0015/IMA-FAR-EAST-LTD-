@@ -36,6 +36,7 @@ interface ChatMessage {
   links?: BotObjectLink[];
   suggestedQuestions?: string[];
   error?: boolean;
+  retryPrompt?: string;
 }
 
 const STARTER_QUESTIONS = [
@@ -116,11 +117,14 @@ export function IfelAssistantBot() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/health')
-      .then((r) => (r.ok ? r.json() : null))
+    fetch('/api/health', { cache: 'no-store' })
+      .then((r) => {
+        const isJson = r.headers.get('content-type')?.toLowerCase().includes('application/json');
+        return r.ok && isJson ? r.json() : null;
+      })
       .then((data: { aiConnected?: boolean } | null) => {
-        if (active && data && typeof data.aiConnected === 'boolean') {
-          setAiConnected(data.aiConnected);
+        if (active) {
+          setAiConnected(typeof data?.aiConnected === 'boolean' ? data.aiConnected : false);
         }
       })
       .catch(() => {
@@ -156,20 +160,28 @@ export function IfelAssistantBot() {
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen]);
 
-  const sendMessage = async (rawPrompt?: string) => {
+  const sendMessage = async (rawPrompt?: string, options?: { isRetry?: boolean }) => {
     const text = (rawPrompt ?? input).trim();
     if (!text || isLoading) return;
 
-    const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
-      role: 'user',
-      text,
-    };
-
-    const nextHistory = [...messages, userMsg];
-    setMessages(nextHistory);
-    setInput('');
+    let nextHistory = messages;
+    if (options?.isRetry) {
+      nextHistory = messages.filter((m) => !m.error);
+      setMessages(nextHistory);
+    } else {
+      const userMsg: ChatMessage = {
+        id: `user-${Date.now()}`,
+        role: 'user',
+        text,
+      };
+      nextHistory = [...messages, userMsg];
+      setMessages(nextHistory);
+      setInput('');
+    }
     setIsLoading(true);
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 28000);
 
     try {
       const apiMessages = nextHistory
@@ -181,22 +193,31 @@ export function IfelAssistantBot() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: apiMessages }),
+        signal: controller.signal,
       });
 
       const rawBody = await res.text();
+      const isJson = res.headers.get('content-type')?.toLowerCase().includes('application/json');
       let data: {
         reply?: string;
         links?: BotObjectLink[];
         suggestedQuestions?: string[];
         error?: string;
       } = {};
-      try {
-        data = JSON.parse(rawBody);
-      } catch {
-        data = { error: rawBody || `Request failed (${res.status})` };
+      if (isJson) {
+        try {
+          data = JSON.parse(rawBody);
+        } catch {
+          data = { error: `Unexpected assistant response (${res.status}).` };
+        }
+      } else {
+        data = {
+          error:
+            'The AI service endpoint is not reachable on this host yet. Ensure GEMINI_API_KEY and the /api/assistant/chat route are deployed.',
+        };
       }
 
-      if (!res.ok) {
+      if (!res.ok || !isJson) {
         throw new Error(data.error || `Request failed (${res.status})`);
       }
 
@@ -211,8 +232,10 @@ export function IfelAssistantBot() {
 
       setMessages((prev) => [...prev, botMsg]);
     } catch (err: unknown) {
-      const errText =
-        err instanceof Error
+      const isAbort = err instanceof DOMException && err.name === 'AbortError';
+      const errText = isAbort
+        ? 'The AI response took longer than expected. Please tap Retry to try again.'
+        : err instanceof Error
           ? err.message
           : 'Unable to connect to the assistant right now. Please try again.';
       setMessages((prev) => [
@@ -222,6 +245,7 @@ export function IfelAssistantBot() {
           role: 'model',
           text: errText,
           error: true,
+          retryPrompt: text,
           links: [
             {
               label: 'Contact Dhaka Engineering Desk',
@@ -233,6 +257,7 @@ export function IfelAssistantBot() {
         },
       ]);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoading(false);
     }
   };
@@ -443,7 +468,7 @@ export function IfelAssistantBot() {
                 <p className="truncate text-[11px] text-white/60">
                   {aiConnected === false
                     ? 'Connecting Gemini AI · 75 Machines & Team'
-                    : 'Gemini AI Connected · 75 Machines · 5 Brands'}
+                    : 'Gemini AI Live · 75 Machines · 5 Brands'}
                 </p>
               </div>
             </div>
@@ -504,6 +529,16 @@ export function IfelAssistantBot() {
                     }`}
                   >
                     <p className="whitespace-pre-line">{renderFormattedText(msg.text)}</p>
+                    {msg.error && msg.retryPrompt && !isLoading && (
+                      <button
+                        type="button"
+                        onClick={() => void sendMessage(msg.retryPrompt, { isRetry: true })}
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-rose-400/50 bg-rose-500/20 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-rose-500/35 cursor-pointer"
+                      >
+                        <RotateCcw className="size-3" />
+                        <span>Retry</span>
+                      </button>
+                    )}
                   </div>
 
                   {/* Dropped Clickable Object Links */}

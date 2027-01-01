@@ -883,7 +883,7 @@ export const MACHINES: Machine[] = [
       { label: 'Working width', value: '160 – 240 cm' },
       { label: 'Lay height', value: 'Up to 22 cm' },
     ],
-    image: '/images/catalog/ima-892-mithos.webp',
+    image: '/images/polished/ima-892-mithos.png',
     gallery: [
       '/images/ima-official/spreader-mithos-2023.jpg',
       '/images/catalog/ima-892-mithos-detail.webp',
@@ -1235,7 +1235,7 @@ export const MACHINES: Machine[] = [
       { label: 'Max lay clearance', value: '14 cm between levels' },
       { label: 'Lifting power', value: '4.5 kW + 1.5 kW conveyor' },
     ],
-    image: '/images/ima-official/table-839-main.jpg',
+    image: '/images/polished/ima-839.png',
     gallery: [
       '/images/catalog/ima-table-839.webp',
       '/images/catalog/ima-table-839-rails.webp',
@@ -1905,7 +1905,7 @@ export const MACHINES: Machine[] = [
       { label: 'Stitch length', value: '0.5 – 3.0 mm (micro-stitch 0.7–1.5)' },
       { label: 'Control system', value: 'Beijer Touch PLC · 5 Laser markers' },
     ],
-    image: '/images/catalog/newtech-2025-1.webp',
+    image: '/images/polished/newtech-2025.png',
     gallery: ['/images/catalog/newtech-2025-1-sheet.webp', '/images/catalog/newtech-2050-5.webp', '/images/catalog/newtech-2250-5.webp'],
     featured: true,
     pdfUrl: '/assets/aistudio/Jacket_New-tech_ad1ffa34.pdf',
@@ -2394,7 +2394,7 @@ export const MACHINES: Machine[] = [
       { label: 'Max sewing speed', value: '3,500 RPM direct-drive' },
       { label: 'Mold change time', value: '5 – 6 minutes quick-swap' },
     ],
-    image: '/images/catalog/newtech-3500-20.webp',
+    image: '/images/polished/newtech-3500-20.png',
     gallery: ['/images/catalog/newtech-3500-20-sheet.webp', '/images/catalog/newtech-3000-13.webp'],
     featured: true,
     pdfUrl: '/assets/aistudio/Knitwear_New-tech_c826aadc.pdf',
@@ -2529,7 +2529,7 @@ export const MACHINES: Machine[] = [
       { label: 'Spin speed & Heating', value: '650 / 600 / 530 RPM · Direct/Indirect Steam' },
       { label: 'AllTogether® Eco Savings', value: '-85% Water · -87% Chemicals · -40% Energy' },
     ],
-    image: '/images/catalog/nexia-ns420-alltogether.webp',
+    image: '/images/polished/nexia-ns420.png',
     gallery: [
       '/images/catalog/nexia-ns420-alltogether-sheet.webp',
       '/images/catalog/nexia-alltogether-system-sheet.webp',
@@ -2729,7 +2729,7 @@ export const MACHINES: Machine[] = [
       { label: 'Working area', value: '1,500 × 1,500 mm (4 Rotary Mannequins)' },
       { label: 'Eco advantage', value: '100% PP-Spray & Hand-Sanding Elimination' },
     ],
-    image: '/images/catalog/nexia-nray4-dual-laser.webp',
+    image: '/images/polished/nexia-nray4.png',
     gallery: [
       '/images/catalog/nexia-nray-laser-sheet.webp',
       '/images/catalog/nexia-nray3-mannequin-laser.webp',
